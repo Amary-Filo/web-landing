@@ -1,0 +1,55 @@
+@use 'styles/mixins' as mx;
+
+footer {
+  padding-bottom: 20px;
+}
+
+.company-info {
+  width: 100%;
+  margin: 10px auto;
+  text-align: center;
+}
+
+.company-info,
+.company-info:before {
+  background: linear-gradient(90deg, #ffffff30, #fff, #ffffff30);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.img {
+  width: 100%;
+  margin: 80px auto 0 auto;
+}
+
+.info-wrap {
+  align-items: center;
+
+  max-width: 650px;
+  width: 100%;
+
+  margin: 0 auto 50px auto;
+  border-radius: 30px;
+  border: 1px solid #29293f;
+  background-color: #171721;
+}
+
+.links {
+  width: 100%;
+  justify-content: center;
+  padding: 20px;
+  font-size: 14px;
+  border-top: 2px dashed #29293f;
+}
+
+.item {
+  .title {
+    color: #808095;
+  }
+}
+
+.inner {
+  width: 100%;
+  justify-content: space-evenly;
+  padding: 30px;
+}

@@ -1,0 +1,19 @@
+@if (iconOnly()) {
+  @if (loading()) {
+    <ui-spinner class="spinner" size="var(--cp-btn-spinner-size)" />
+  } @else {
+    <ui-icon [name]="icon() || 'diamondFill'" />
+  }
+} @else {
+  <span class="leading">
+    @if (loading()) {
+      <ui-spinner class="spinner" size="var(--cp-btn-spinner-size)" />
+    } @else if (showLeadingIcon()) {
+      <ui-icon [name]="icon() || 'diamondFill'" />
+    }
+  </span>
+
+  <span class="label">
+    <ng-content />
+  </span>
+}

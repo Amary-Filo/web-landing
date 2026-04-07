@@ -1,0 +1,17 @@
+@use 'styles/mixins' as mx;
+
+ui-arrow-line {
+  margin: var(--ui-margin, 150px) auto;
+
+  @include mx.down(desktop) {
+    --ui-margin: 120px;
+  }
+
+  @include mx.down(tablet) {
+    --ui-margin: 100px;
+  }
+
+  @include mx.down(mobile) {
+    --ui-margin: 80px;
+  }
+}

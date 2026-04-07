@@ -1,0 +1,44 @@
+// src/styles/mixins/_main.scss
+
+@use 'sass:math';
+@use 'sass:color';
+
+@mixin colors($colors) {
+  @each $name, $color in $colors {
+    .cl-#{$name},
+    .ic-#{$name} {
+      --cl-main: #{$color};
+      --cl-main-rgb: #{HexToRGB($color)};
+
+      --cl-accent: #{color.adjust($color, $lightness: -30%)};
+      --cl-text: #{text-contrast($color)};
+      --cl-text-rgb: #{HexToRGB(text-contrast($color))};
+    }
+    :root {
+      --cl-#{$name}: #{$color};
+      --cl-#{$name}-rgb: #{HexToRGB($color)};
+    }
+  }
+}
+
+@mixin gcolors($colors) {
+  @each $name, $fcolor, $scolor in $colors {
+    .cl-g-#{$name} {
+      --cl-main: #{$fcolor};
+      --cl-main-rgb: #{HexToRGB($fcolor)};
+
+      --cl-accent: #{$scolor};
+      --cl-accent-rgb: #{HexToRGB($scolor)};
+      --cl-text-rgb: #{HexToRGB(text-contrast($fcolor))};
+    }
+  }
+}
+
+@function HexToRGB($color) {
+  @return #{color.channel($color, 'red', $space: rgb)},
+    #{color.channel($color, 'green', $space: rgb)}, #{color.channel($color, 'blue', $space: rgb)};
+}
+
+@function text-contrast($color) {
+  @return if(color.channel($color, 'lightness', $space: hsl) > 50%, #000, #fff);
+}

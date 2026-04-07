@@ -1,0 +1,79 @@
+<section class="sc">
+  <div class="container">
+    <div class="content" [class]="'cl-g-' + gradient()">
+      <div class="info">
+        <div class="head fl fl-dc g-20">
+          <h3 class="title t-gr t-u s-sm">Lets finalize <br />A brief</h3>
+          <span class="text fz-md op-8 fw-6">
+            You can send your approximate app build brief and we will discuss it with you.
+          </span>
+        </div>
+
+        <div class="fl g-10 m-t-30">
+          <div class="item fl fl-dc g-5">
+            <h4 class="title fz-xs fw-6">Approximate price</h4>
+            <span class="text fw-8 fz-lg t-gr">€ {{ price() }}+</span>
+          </div>
+          <div class="item fl fl-dc g-5">
+            <h4 class="title fz-xs fw-6">Approximate Time</h4>
+            <span class="text fw-8 fz-lg t-gr">{{ estimate() }} weeks</span>
+          </div>
+        </div>
+
+        <div class="callout-text fw-5 fz-sm m-t-30 m-auto">
+          This is not a final Brief. Price and time can be changed after eye to eye call for clarify
+          everything.
+        </div>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="fl fl-dc g-15">
+        @if (formSent()) {
+          <div class="fl fl-dc fl-cc g-10">
+            <ui-icon name="checkDoubleLine" size="50px" gradient="#d174ff, #a1a0ff" />
+            <div class="callout-text m-t-10 m-auto t-c">
+              Your request successfully sent! <br />
+              Our managers will answer as soon as possible.
+            </div>
+          </div>
+        } @else {
+          <input ui-input type="text" placeholder="Your name" formControlName="name" />
+
+          <div class="form-group">
+            <ui-radio-group formControlName="formatContact" orientation="horizontal">
+              <ui-radio-item value="telegram">Telegram</ui-radio-item>
+              <ui-radio-item value="email">Email</ui-radio-item>
+            </ui-radio-group>
+            <input
+              ui-input
+              type="text"
+              [placeholder]="'Your ' + form.controls.formatContact.value"
+              formControlName="contact"
+            />
+          </div>
+          <textarea
+            ui-textarea
+            placeholder="Describe your project"
+            formControlName="message"
+          ></textarea>
+
+          <button
+            class="btn fw-7 g-bg use-bg g-a w-100 m-t-10"
+            [class]="'cl-g-' + gradient()"
+            type="submit"
+            [disabled]="form.invalid || isSubmitting()"
+          >
+            Send approximate Brief!
+          </button>
+          <div class="callout-text fw-6 m-auto t-c fz-sm">
+            By clicking the button, you agree to <br />
+            our
+            <a [routerLink]="'/privacy-policy'" target="_blank" class="link t-gr">privacy policy</a>
+            and
+            <a [routerLink]="'/terms'" target="_blank" class="link t-gr">terms</a>
+            of data transfer.
+          </div>
+        }
+      </form>
+    </div>
+  </div>
+</section>

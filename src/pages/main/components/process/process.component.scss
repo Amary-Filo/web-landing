@@ -1,0 +1,107 @@
+@use 'styles/mixins' as mx;
+
+.container {
+  --container-gap: 180px;
+
+  background: radial-gradient(circle, rgba(225, 0, 255, 0.1254901961) 10%, rgb(18 18 26) 70%);
+
+  @include mx.down(mobile) {
+    --container-gap: 80px;
+  }
+}
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--sc-process-width, 225px), 1fr));
+  grid-gap: 150px 105px;
+  justify-content: center;
+
+  @include mx.down(desktop) {
+    grid-gap: 150px 30px;
+  }
+
+  @include mx.down(tablet) {
+    --sc-process-width: 250px;
+    grid-gap: 120px 10px;
+  }
+
+  @include mx.down(mobile) {
+    grid-template-columns: 1fr;
+    grid-gap: 30px;
+  }
+}
+
+.item {
+  position: relative;
+  justify-content: end;
+
+  max-width: 100%;
+  width: 100%;
+
+  transition: 0.3s ease-in-out;
+
+  .info {
+    max-width: 240px;
+    width: 100%;
+
+    @include mx.down(mobile) {
+      max-width: 100%;
+      gap: 5px;
+    }
+  }
+
+  &:before {
+    content: attr(data-number);
+
+    position: absolute;
+    top: -20px;
+    left: 0;
+
+    font-family: var(--title-font);
+    font-size: 250px;
+    font-weight: 700;
+    line-height: 0.75;
+
+    color: transparent;
+    transition: 0.3s ease-in-out;
+    -webkit-text-stroke: 2px #fff;
+    opacity: 0.2;
+
+    @include mx.down(mobile) {
+      position: relative;
+      top: 0px;
+      min-width: 60px;
+      font-size: 100px;
+    }
+  }
+
+  &:hover {
+    &:before {
+      color: #ffffff;
+    }
+
+    .title {
+      opacity: 1;
+    }
+
+    .text {
+      opacity: 0.8;
+    }
+  }
+
+  .title {
+    transition: 0.3s ease-in-out;
+
+    @include mx.down(mobile) {
+      font-size: 20px;
+    }
+  }
+
+  .text {
+    transition: 0.3s ease-in-out;
+
+    @include mx.down(mobile) {
+      font-size: 14px;
+    }
+  }
+}

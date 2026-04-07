@@ -1,0 +1,42 @@
+<header class="u-container">
+  <div class="content" [class.menu-opened]="menuOpen()">
+    <ui-icon
+      class="menu-bars"
+      size="30px"
+      [name]="icon()"
+      [class.menu-opened]="menuOpen()"
+      (click)="toggleMenu()"
+    />
+
+    <div class="logo">
+      <ui-icon name="amfiLogoFill" size="var(--icon-size)" />
+    </div>
+
+    <nav>
+      @for (item of navItems; track $index) {
+        <a
+          ui-button
+          variant="link"
+          href="javascript:void(0)"
+          [active]="activeSection() === item.id"
+          (click)="onNavItemClick(item.id)"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <button
+      class="btn"
+      [gradient]="true"
+      gradientFrom="#d174ff"
+      gradientTo="#a1a0ff"
+      size="extra-lg"
+      pill
+      ui-button
+      (click)="openDialog()"
+    >
+      Let's Talk
+    </button>
+  </div>
+</header>

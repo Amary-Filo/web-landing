@@ -1,0 +1,152 @@
+@use 'styles/mixins' as mx;
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--sc-network-width, 286px), 1fr));
+  grid-gap: 20px;
+  justify-content: center;
+
+  transition: 0.3s ease-in-out;
+
+  @include mx.down(desktop) {
+    gap: 15px;
+  }
+
+  @include mx.down(tablet) {
+    --sc-network-width: 250px;
+    grid-gap: 15px;
+  }
+
+  @include mx.down(mobile) {
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 10px;
+    margin-bottom: 60px;
+  }
+
+  @include mx.down(500) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section-head {
+  @include mx.down(mobile) {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .title {
+    @include mx.down(mobile) {
+      font-size: 26px;
+    }
+  }
+}
+
+.item {
+  --icon-size: 50px;
+  --icon-cl-1: var(--cl-1);
+  --icon-cl-2: var(--cl-2);
+
+  position: relative;
+  align-items: flex-start;
+
+  max-width: 100%;
+  width: 100%;
+
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #29293f;
+
+  background-color: #171721;
+  transition: 0.3s ease-in-out;
+  overflow: hidden;
+
+  @include mx.down(desktop) {
+    --icon-size: 40px;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  @include mx.down(mobile) {
+    padding: 20px 15px;
+  }
+
+  &-hidden {
+    @include mx.down(mobile) {
+      display: none;
+    }
+  }
+
+  .title {
+    @include mx.down(desktop) {
+      font-size: clamp(18px, 2vw, 20px);
+    }
+
+    @include mx.down(mobile) {
+      width: 100%;
+      font-size: 16px;
+    }
+  }
+
+  .text {
+    line-height: 1.25;
+
+    @include mx.down(desktop) {
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    @include mx.down(mobile) {
+      font-size: 14px;
+    }
+  }
+
+  .fl {
+    z-index: 1;
+  }
+
+  &:before {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: radial-gradient(circle at top left, var(--cl-2), #171721);
+    transition: 0.3s ease-in-out;
+
+    opacity: 0;
+    z-index: 0;
+  }
+
+  &:hover {
+    border-color: var(--cl-1);
+
+    &:before {
+      opacity: 1;
+    }
+  }
+
+  .chain {
+    height: 40px;
+    min-width: 40px;
+    width: max-content;
+
+    padding: 0 10px;
+    border-radius: 10px;
+
+    background-color: #29293f;
+  }
+}
+
+.load-more {
+  display: none;
+  max-width: 100%;
+
+  @include mx.down(mobile) {
+    display: flex;
+  }
+}
